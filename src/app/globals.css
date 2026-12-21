@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat Variable", system-ui, sans-serif;
+  /* Dev Bossle */
+  --color-night: #0c1210;
+  --color-panel: #141d1a;
+  --color-line: #263530;
+  --color-mint: #00d492;
+  --color-emerald: #007a55;
+  --color-mist: #a9bab3;
+  /* texto sobre fundo claro */
+  --color-ink: #16201d;
+  --color-ink-soft: #53625d;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus, var(--color-emerald));
+  outline-offset: 2px;
+}
+
+/* O carimbo desce, bate e assenta. */
+@keyframes stamp-in {
+  0% { opacity: 0; scale: 2.1; }
+  55% { opacity: 1; scale: 0.88; }
+  100% { scale: 1; }
+}
+.stamp-in {
+  animation: stamp-in 420ms cubic-bezier(0.3, 0.8, 0.4, 1) both;
+}
+@keyframes notice-in {
+  from { opacity: 0; translate: 0 16px; }
+}
+.notice-in {
+  animation: notice-in 260ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stamp-in, .notice-in { animation: none; }
+}
